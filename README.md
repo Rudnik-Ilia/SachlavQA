@@ -10,7 +10,7 @@
    - простой чат: модель не помнит прошлые сообщения;
    - чат с памятью: модель получает всю историю;
    - чат с памятью и файлами: в системный промпт добавляются правила и скиллы из текстовых файлов.
-3. **Агент на Python** (`LocalAgent/search_agent.py`). Чат с памятью, который умеет создавать и читать файлы.
+3. **Агент на Python** (`SachlavLocalAgent/search_agent`). Чат с памятью, который умеет создавать и читать файлы.
 
 ## Главная идея
 
@@ -19,10 +19,10 @@
 ```json
 {
   "messages": [
-    {"role": "system", "content": "Ты врач."},
-    {"role": "user", "content": "Привет"},
-    {"role": "assistant", "content": "Здравствуйте!"},
-    {"role": "user", "content": "Как меня зовут?"}
+    { "role": "system", "content": "Ты врач." },
+    { "role": "user", "content": "Привет" },
+    { "role": "assistant", "content": "Здравствуйте!" },
+    { "role": "user", "content": "Как меня зовут?" }
   ]
 }
 ```
@@ -43,7 +43,7 @@
    - агент: `LLM_URL` в `LocalAgent/search_agent.py`.
 3. Запусти нужную часть:
    - веб-чат: в папке `chat-web-ui` выполни `python3 -m http.server 8000` (Windows: `python -m http.server 8000`);
-   - агент: в папке `LocalAgent` выполни `python3 search_agent.py` (Windows: `python search_agent.py`).
+   - агент: в папке `SachlavLocalAgent/search_agent` выполни `python3 search_agent.py` (Windows: `python search_agent.py`).
 4. Открой `http://localhost:8000`.
 
 Подробности, переключение вариантов и частые ошибки — в `agent.md`.

@@ -23,7 +23,7 @@ chat-web-ui/        веб-чат на JavaScript (работает в брау�
   config.json       адрес модели (host, port) и системный промпт
   RULE.md           правило/скилл, добавляется в системный промпт (вариант 3)
   qwerty.txt        ещё один текст для системного промпта (вариант 3), может отсутствовать
-LocalAgent/
+SachlavLocalAgent/
   search_agent.py   агент на Python с памятью и двумя инструментами: create_file, read_file
 ```
 
@@ -37,11 +37,13 @@ LocalAgent/
 Запуск модели:
 
 Linux:
+
 ```
 ./llama-server -m model.gguf --host 0.0.0.0 --port 8888
 ```
 
 Windows:
+
 ```
 llama-server.exe -m model.gguf --host 0.0.0.0 --port 8888
 ```
@@ -51,11 +53,13 @@ llama-server.exe -m model.gguf --host 0.0.0.0 --port 8888
 ## 1. Проверка модели из терминала (cli_curl.txt)
 
 Linux:
+
 ```
 curl -s http://10.100.102.5:8888/v1/chat/completions -H "Content-Type: application/json" -d '{"messages":[{"role":"user","content":"Who are you?"}]}' | jq -r '.choices[0].message.content'
 ```
 
 Windows (PowerShell):
+
 ```
 (Invoke-RestMethod -Uri http://10.100.102.5:8888/v1/chat/completions -Method Post -ContentType "application/json" -Body '{"messages":[{"role":"user","content":"Who are you?"}]}').choices[0].message.content
 ```
@@ -70,11 +74,13 @@ Python здесь только раздаёт файлы.
 Запуск, из папки `chat-web-ui`:
 
 Linux:
+
 ```
 python3 -m http.server 8000
 ```
 
 Windows:
+
 ```
 python -m http.server 8000
 ```
@@ -82,6 +88,7 @@ python -m http.server 8000
 Открыть: `http://localhost:8000`.
 
 Если браузер подхватывает старые файлы (кэш), запускать так (Windows: `python` вместо `python3`):
+
 ```
 python3 -c "import http.server as s; s.SimpleHTTPRequestHandler.end_headers=lambda self:(self.send_header('Cache-Control','no-store'), s.BaseHTTPRequestHandler.end_headers(self))[1]; s.test(HandlerClass=s.SimpleHTTPRequestHandler, port=8000)"
 ```
@@ -91,11 +98,11 @@ python3 -c "import http.server as s; s.SimpleHTTPRequestHandler.end_headers=lamb
 Поведение задаёт функция `buildMessages(text)`. В файле три её версии. Работает та, что без `//`, остальные закомментированы.
 Включена может быть только одна.
 
-| Вариант | Что уходит в модель |
-|---|---|
-| 1. Простой чат (сейчас включён) | system + текущее сообщение. Памяти нет |
-| 2. Чат с памятью | system + вся история + текущее сообщение |
-| 3. Память + файлы | system + дата + `qwerty.txt` + `RULE.md` + файлы из `/load` + история + сообщение |
+| Вариант                         | Что уходит в модель                                                               |
+| ------------------------------- | --------------------------------------------------------------------------------- |
+| 1. Простой чат (сейчас включён) | system + текущее сообщение. Памяти нет                                            |
+| 2. Чат с памятью                | system + вся история + текущее сообщение                                          |
+| 3. Память + файлы               | system + дата + `qwerty.txt` + `RULE.md` + файлы из `/load` + история + сообщение |
 
 Переключение: закомментировать текущий вариант (`//` в начале каждой строки), раскомментировать нужный,
 обновить страницу (Ctrl+Shift+R).
@@ -121,11 +128,13 @@ python3 -c "import http.server as s; s.SimpleHTTPRequestHandler.end_headers=lamb
 Запуск, из папки с файлом:
 
 Linux:
+
 ```
 python3 search_agent.py
 ```
 
 Windows:
+
 ```
 python search_agent.py
 ```
@@ -136,11 +145,11 @@ python search_agent.py
 
 ## Частые ошибки
 
-| Ошибка | Причина |
-|---|---|
-| `Failed to fetch` в веб-чате | браузер не достаёт до llama-server: неверный host/port, брандмауэр, сервер не запущен |
-| `Connection refused` в агенте | неверный `LLM_URL` или llama-server не запущен |
-| `Address already in use` | порт занят другим сервером: остановить его (Ctrl+C) или сменить порт |
-| Видно «Directory listing for /» | сервер запущен не из той папки |
-| Старый системный промпт | кэш браузера: Ctrl+Shift+R или сервер с `no-store` |
-| Модель не вызывает инструменты | модель не умеет tools или у старого llama-server нужен флаг `--jinja` |
+| Ошибка                          | Причина                                                                               |
+| ------------------------------- | ------------------------------------------------------------------------------------- |
+| `Failed to fetch` в веб-чате    | браузер не достаёт до llama-server: неверный host/port, брандмауэр, сервер не запущен |
+| `Connection refused` в агенте   | неверный `LLM_URL` или llama-server не запущен                                        |
+| `Address already in use`        | порт занят другим сервером: остановить его (Ctrl+C) или сменить порт                  |
+| Видно «Directory listing for /» | сервер запущен не из той папки                                                        |
+| Старый системный промпт         | кэш браузера: Ctrl+Shift+R или сервер с `no-store`                                    |
+| Модель не вызывает инструменты  | модель не умеет tools или у старого llama-server нужен флаг `--jinja`                 |

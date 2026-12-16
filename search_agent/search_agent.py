@@ -6,61 +6,58 @@ from pathlib import Path
 LLM_URL = "http://10.100.102.5:8888/v1/chat/completions"
 PORT = 8000
 SYSTEM_PROMPT = (
-    "You are a helpful assistant. You can create files with create_file and read them with read_file. "
-    "You can create files with create_file and read them with read_file. "
-    "Use these tools when the user asks to save, write or read a file."
+    "You are a helpful assistant."
+    #  "You can create files with create_file and read them with read_file. "
+    # "Use these tools when the user asks to save, write or read a file."
 )
 
 FILES_DIR = Path("files")
 
+# def create_file(path, content):
+#     file = FILES_DIR / path
+#     file.parent.mkdir(parents=True, exist_ok=True)
+#     file.write_text(content, encoding="utf-8")
+#     return f"File created: {file}"
+#
+#
+# def read_file(path):
+#     file = FILES_DIR / path
+#     if not file.exists():
+#         return f"File not found: {file}"
+#     return file.read_text(encoding="utf-8")
 
-def create_file(path, content):
-    file = FILES_DIR / path
-    file.parent.mkdir(parents=True, exist_ok=True)
-    file.write_text(content, encoding="utf-8")
-    return f"File created: {file}"
-
-
-def read_file(path):
-    file = FILES_DIR / path
-    if not file.exists():
-        return f"File not found: {file}"
-    return file.read_text(encoding="utf-8")
-
-
-TOOLS_BY_NAME = {"create_file": create_file, "read_file": read_file}
-
-TOOLS = [
-    {
-        "type": "function",
-        "function": {
-            "name": "create_file",
-            "description": "Create or overwrite a text file in the files directory",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "path": {"type": "string"},
-                    "content": {"type": "string"},
-                },
-                "required": ["path", "content"],
-            },
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "read_file",
-            "description": "Read a text file from the files directory",
-            "parameters": {
-                "type": "object",
-                "properties": {"path": {"type": "string"}},
-                "required": ["path"],
-            },
-        },
-    },
-]
-# TOOLS = []
-
+# TOOLS_BY_NAME = {"create_file": create_file, "read_file": read_file}
+# TOOLS = [
+#     {
+#         "type": "function",
+#         "function": {
+#             "name": "create_file",
+#             "description": "Create or overwrite a text file in the files directory",
+#             "parameters": {
+#                 "type": "object",
+#                 "properties": {
+#                     "path": {"type": "string"},
+#                     "content": {"type": "string"},
+#                 },
+#                 "required": ["path", "content"],
+#             },
+#         },
+#     },
+#     {
+#         "type": "function",
+#         "function": {
+#             "name": "read_file",
+#             "description": "Read a text file from the files directory",
+#             "parameters": {
+#                 "type": "object",
+#                 "properties": {"path": {"type": "string"}},
+#                 "required": ["path"],
+#             },
+#         },
+#     },
+# ]
+TOOLS = []
+TOOLS_BY_NAME = {}
 
 def ask_model(messages):
     body = json.dumps({"messages": messages, "tools": TOOLS}).encode()
@@ -164,7 +161,6 @@ input.onkeydown = (e) => {
 """
 
 messages = []
-
 
 class Handler(BaseHTTPRequestHandler):
     def send(self, body, content_type):
